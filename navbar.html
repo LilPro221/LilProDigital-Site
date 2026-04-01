@@ -1,0 +1,580 @@
+<!-- ============================================================
+     LIL'PRO — NAVBAR HYPER MODERNE
+     Copiez ce bloc juste après <body> dans chaque page
+     ============================================================ -->
+
+<style>
+/* ── NAVBAR ── */
+:root {
+  --nav-h: 72px;
+  --gold: #D4AF37;
+  --gold-light: #F5D769;
+  --gold-dark: #A0820A;
+  --black: #050505;
+  --text: #E8E8E8;
+  --muted: #888;
+  --accent: #FF4D00;
+}
+
+#lilpro-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  transition: background .4s, box-shadow .4s, backdrop-filter .4s, height .3s;
+  --scrolled: 0;
+}
+
+/* Fond transparent → flouté au scroll */
+#lilpro-nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(5,5,5, calc(0.0 + var(--scrolled) * 0.88));
+  backdrop-filter: blur(calc(var(--scrolled) * 18px));
+  -webkit-backdrop-filter: blur(calc(var(--scrolled) * 18px));
+  border-bottom: 1px solid rgba(212,175,55, calc(var(--scrolled) * 0.15));
+  transition: all .4s;
+  pointer-events: none;
+}
+
+#lilpro-nav.scrolled {
+  --scrolled: 1;
+  box-shadow: 0 4px 60px rgba(0,0,0,.6);
+}
+
+/* LOGO */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.nav-logo img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(212,175,55,.25));
+  transition: filter .3s, transform .3s;
+}
+.nav-logo:hover img { filter: drop-shadow(0 0 18px rgba(212,175,55,.55)); transform: scale(1.05); }
+
+/* LINKS CENTER */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 4px;
+  transition: color .25s, background .25s;
+  cursor: none;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--gold-light);
+  background: rgba(212,175,55,.07);
+}
+/* underline animé */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 50%;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width .3s, left .3s;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: calc(100% - 28px);
+  left: 14px;
+}
+.nav-link .n-icon { font-size: .9rem; }
+
+/* DROPDOWN */
+.nav-dropdown {
+  position: relative;
+}
+.nav-dropdown > .nav-link .chevron {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .25s;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+.nav-dropdown:hover > .nav-link .chevron {
+  transform: rotate(-135deg) translateY(-2px);
+}
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 220px;
+  background: rgba(13,13,13,.98);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(212,175,55,.15);
+  border-radius: 8px;
+  padding: 10px 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8), 0 0 0 1px rgba(212,175,55,.05);
+}
+.nav-dropdown:hover .dropdown-panel {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+/* small arrow top */
+.dropdown-panel::before {
+  content: '';
+  position: absolute;
+  top: -5px; left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px; height: 10px;
+  background: rgba(13,13,13,.98);
+  border-top: 1px solid rgba(212,175,55,.15);
+  border-left: 1px solid rgba(212,175,55,.15);
+}
+.dp-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  transition: color .2s, background .2s;
+  cursor: none;
+}
+.dp-item:hover {
+  color: var(--text);
+  background: rgba(212,175,55,.08);
+}
+.dp-item .dp-icon {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.04);
+  border-radius: 6px;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.dp-item:hover .dp-icon { background: rgba(212,175,55,.12); }
+.dp-sep {
+  height: 1px;
+  background: rgba(212,175,55,.1);
+  margin: 6px 8px;
+}
+
+/* CTA BUTTON right */
+.nav-cta {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 4px;
+  transition: color .25s, border-color .25s, background .25s;
+  cursor: none;
+}
+.nav-btn-ghost:hover {
+  color: var(--gold-light);
+  border-color: rgba(212,175,55,.5);
+  background: rgba(212,175,55,.06);
+}
+.nav-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(212,175,55,.25);
+  transition: transform .25s, box-shadow .25s;
+  cursor: none;
+}
+.nav-btn-gold::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+  transform: translateX(-100%);
+  animation: navShine 2.8s ease infinite;
+}
+@keyframes navShine { 0%{transform:translateX(-100%)} 40%,100%{transform:translateX(200%)} }
+.nav-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(212,175,55,.45);
+}
+
+/* ── BURGER MOBILE ── */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 38px; height: 38px;
+  background: none;
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 5px;
+  cursor: none;
+  margin-left: auto;
+  position: relative;
+  z-index: 2;
+  transition: border-color .3s;
+}
+.nav-burger:hover { border-color: rgba(212,175,55,.5); }
+.burger-line {
+  width: 18px; height: 1.5px;
+  background: var(--gold-light);
+  transition: transform .3s, opacity .3s, width .3s;
+  border-radius: 2px;
+}
+.nav-burger.open .burger-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-burger.open .burger-line:nth-child(2) { opacity: 0; width: 0; }
+.nav-burger.open .burger-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── MOBILE MENU ── */
+.nav-mobile {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  background: rgba(5,5,5,.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(212,175,55,.12);
+  padding: 24px 24px 32px;
+  transform: translateY(-16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  z-index: 8999;
+}
+.nav-mobile.open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.nm-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(212,175,55,.07);
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: color .2s;
+  cursor: none;
+}
+.nm-link:hover, .nm-link.active { color: var(--gold-light); }
+.nm-link .nm-icon { font-size: 1.1rem; min-width: 24px; text-align: center; }
+.nm-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+.nm-btn-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: none;
+}
+.nm-btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid rgba(212,175,55,.3);
+  color: var(--gold-light);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: none;
+}
+
+/* Spacer pour le contenu sous la navbar */
+.nav-spacer { height: var(--nav-h); display: block; }
+
+/* ── PROGRESS BAR scroll ── */
+#nav-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  z-index: 9001;
+  transition: width .1s linear;
+  box-shadow: 0 0 10px rgba(212,175,55,.6);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  #lilpro-nav { padding: 0 20px; }
+}
+</style>
+
+<!-- Progress Bar -->
+<div id="nav-progress"></div>
+
+<!-- NAVBAR -->
+<nav id="lilpro-nav" role="navigation" aria-label="Navigation principale">
+
+  <!-- LOGO -->
+  <a href="index.html" class="nav-logo" aria-label="Lil'PrO Accueil">
+    <img src="https://i.ibb.co/204XQbzz/LOGO-PNG.png" alt="Lil'PrO Logo">
+  </a>
+
+  <!-- LIENS DESKTOP -->
+  <div class="nav-links">
+
+    <a href="index.html" class="nav-link" data-page="index">
+      <span class="n-icon">🏠</span> Accueil
+    </a>
+
+    <!-- DROPDOWN : Produits -->
+    <div class="nav-dropdown">
+      <a href="lilpro-boutique.html" class="nav-link" data-page="boutique">
+        <span class="n-icon">🛍️</span> Boutique
+        <span class="chevron"></span>
+      </a>
+      <div class="dropdown-panel">
+        <a href="lilpro-boutique.html" class="dp-item">
+          <span class="dp-icon">🛍️</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Boutique Complète</div>
+            <div style="font-size:.65rem;color:var(--muted)">Tous nos produits digitaux</div>
+          </div>
+        </a>
+        <div class="dp-sep"></div>
+        <a href="https://lilprodigital.mychariow.shop/httpsurl-shortenerme3wt9" target="_blank" class="dp-item">
+          <span class="dp-icon">⚡</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Skin Auto-FX</div>
+            <div style="font-size:.65rem;color:var(--muted)">Actions peau automatiques</div>
+          </div>
+        </a>
+        <a href="https://lilprodigital.mychariow.shop/prd_tf39wz" target="_blank" class="dp-item">
+          <span class="dp-icon">🎨</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Retouche Rapide 2025</div>
+            <div style="font-size:.65rem;color:var(--muted)">Pack pro tout-en-un</div>
+          </div>
+        </a>
+        <a href="https://lilprodigital.mychariow.shop/prd_wmfah7" target="_blank" class="dp-item">
+          <span class="dp-icon">🌈</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">130 Gradient Presets</div>
+            <div style="font-size:.65rem;color:var(--muted)">Pour Lightroom & Lr Mobile</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- DROPDOWN : Services -->
+    <div class="nav-dropdown">
+      <a href="#services" class="nav-link">
+        <span class="n-icon">✨</span> Services
+        <span class="chevron"></span>
+      </a>
+      <div class="dropdown-panel">
+        <a href="lilpro-tunnel-vente.html" class="dp-item">
+          <span class="dp-icon">🎓</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Formation Retouche</div>
+            <div style="font-size:.65rem;color:var(--muted)">Maîtrisez Photoshop & Lr</div>
+          </div>
+        </a>
+        <a href="lilpro-coaching.html" class="dp-item">
+          <span class="dp-icon">🔥</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Coaching Personnalisé</div>
+            <div style="font-size:.65rem;color:var(--muted)">Sessions 1-to-1 avec un pro</div>
+          </div>
+        </a>
+        <a href="lilpro-retouche-pro.html" class="dp-item">
+          <span class="dp-icon">💎</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Retouche Pro</div>
+            <div style="font-size:.65rem;color:var(--muted)">On retouche vos photos</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <a href="lilpro-telechargements.html" class="nav-link" data-page="telechargements">
+      <span class="n-icon">📸</span> RAW Gratuits
+    </a>
+
+    <a href="#avis" class="nav-link">
+      <span class="n-icon">⭐</span> Avis
+    </a>
+
+  </div><!-- /nav-links -->
+
+  <!-- CTA DESKTOP -->
+  <div class="nav-cta">
+    <a href="https://wa.me/221766652826" target="_blank" class="nav-btn-ghost">
+      💬 WhatsApp
+    </a>
+    <a href="lilpro-boutique.html" class="nav-btn-gold">
+      🛍️ Boutique
+    </a>
+  </div>
+
+  <!-- BURGER MOBILE -->
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+
+</nav><!-- /nav -->
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile" id="navMobile" role="dialog" aria-label="Menu mobile">
+  <a href="index.html" class="nm-link" data-page="index"><span class="nm-icon">🏠</span> Accueil</a>
+  <a href="lilpro-boutique.html" class="nm-link" data-page="boutique"><span class="nm-icon">🛍️</span> Boutique</a>
+  <a href="lilpro-tunnel-vente.html" class="nm-link" data-page="tunnel"><span class="nm-icon">🎓</span> Formation</a>
+  <a href="lilpro-coaching.html" class="nm-link" data-page="coaching"><span class="nm-icon">🔥</span> Coaching</a>
+  <a href="lilpro-retouche-pro.html" class="nm-link" data-page="retouche"><span class="nm-icon">💎</span> Retouche Pro</a>
+  <a href="lilpro-telechargements.html" class="nm-link" data-page="telechargements"><span class="nm-icon">📸</span> RAW Gratuits</a>
+  <a href="#avis" class="nm-link" id="nmAvis"><span class="nm-icon">⭐</span> Avis clients</a>
+  <div class="nm-btns">
+    <a href="lilpro-boutique.html" class="nm-btn-gold">🛍️ Accéder à la boutique</a>
+    <a href="https://wa.me/221766652826" target="_blank" class="nm-btn-outline">💬 Nous contacter sur WhatsApp</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const nav = document.getElementById('lilpro-nav');
+  const burger = document.getElementById('navBurger');
+  const mobile = document.getElementById('navMobile');
+  const progress = document.getElementById('nav-progress');
+
+  // SCROLL: nav style + progress bar
+  function onScroll(){
+    const scrolled = window.scrollY > 30;
+    nav.classList.toggle('scrolled', scrolled);
+
+    // progress
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    if(total > 0) progress.style.width = (window.scrollY / total * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // BURGER
+  burger.addEventListener('click', function(){
+    const open = mobile.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  // Close mobile on link click
+  mobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobile.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ACTIVE PAGE highlight
+  const page = document.body.dataset.page || '';
+  document.querySelectorAll('[data-page]').forEach(function(el){
+    if(el.dataset.page === page) el.classList.add('active');
+  });
+
+  // Close mobile on outside click
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target) && !mobile.contains(e.target)){
+      mobile.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    }
+  });
+})();
+</script>

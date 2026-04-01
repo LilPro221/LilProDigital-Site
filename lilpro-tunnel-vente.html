@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LilPro Digital Academy — Formation Retouche Photo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F5D769;
+    --gold-dark: #A0820A;
+    --black: #050505;
+    --darker: #111111;
+    --gray: #1A1A1A;
+    --text: #E8E8E8;
+    --text-muted: #888;
+    --accent: #FF4D00;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--black); color:var(--text); font-family:'Montserrat',sans-serif; overflow-x:hidden; cursor:none; }
+
+  .cursor { width:16px;height:16px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:exclusion;transition:transform .15s,background .2s; }
+  .cursor-follower { width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s,top .12s;opacity:.5; }
+
+  body::before { content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.3; }
+
+  /* HERO */
+  .hero { min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden; }
+  .hero-bg { position:absolute;inset:0;background-image:url('https://i.ibb.co/dJ6tvbYr/Retouche-de-peau-4.jpg');background-size:cover;background-position:center top;filter:brightness(.22) saturate(1.3); }
+  .hero-overlay { position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(212,175,55,.2) 0%,transparent 65%),linear-gradient(180deg,rgba(5,5,5,.2) 0%,rgba(5,5,5,.82) 65%,#050505 100%); }
+  .hero-grid { position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridShift 20s linear infinite; }
+  @keyframes gridShift { from{background-position:0 0} to{background-position:60px 60px} }
+
+  .hero-badge { display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);color:var(--gold-light);padding:8px 22px;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:32px;position:relative;z-index:2;animation:fadeDown .8s ease forwards; }
+  .hero-badge::before { content:'';width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 1.5s infinite;flex-shrink:0; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.6)} }
+
+  .hero h1 { font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,10vw,9rem);line-height:.92;letter-spacing:.03em;position:relative;z-index:2;animation:fadeUp 1s ease .2s both; }
+  .hero h1 .line1 { display:block;color:var(--text); }
+  .hero h1 .line2 { display:block;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold-dark));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite; }
+  @keyframes shimmer { to{background-position:200% center} }
+
+  .hero-sub { font-size:clamp(1rem,2vw,1.25rem);color:var(--text-muted);max-width:620px;line-height:1.7;margin:28px auto 0;font-weight:300;position:relative;z-index:2;animation:fadeUp 1s ease .5s both; }
+  .hero-sub strong { color:var(--gold-light);font-weight:700; }
+
+  .hero-cta-wrap { margin-top:48px;position:relative;z-index:2;animation:fadeUp 1s ease .7s both; }
+
+  .btn-main { display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));color:#000;font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;padding:20px 48px;border-radius:4px;border:none;cursor:none;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(212,175,55,.35),0 8px 32px rgba(0,0,0,.5);transition:transform .3s,box-shadow .3s; }
+  .btn-main::before { content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);animation:btnShine 2.5s ease infinite; }
+  @keyframes btnShine { 0%{transform:translateX(-100%)} 40%,100%{transform:translateX(200%)} }
+  .btn-main:hover { transform:translateY(-3px) scale(1.02);box-shadow:0 0 60px rgba(212,175,55,.5),0 16px 48px rgba(0,0,0,.6); }
+
+  .hero-urgency { margin-top:18px;font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;animation:urgencyPulse 2s ease infinite; }
+  @keyframes urgencyPulse { 0%,100%{opacity:1} 50%{opacity:.45} }
+
+  .scroll-hint { position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.6rem;letter-spacing:.2em;color:var(--text-muted);text-transform:uppercase;z-index:2;animation:fadeUp 1s ease 1.5s both; }
+  .scroll-line { width:1px;height:46px;background:linear-gradient(180deg,var(--gold),transparent);animation:scrollLine 2s ease infinite; }
+  @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+  /* MARQUEE */
+  .marquee-bar { padding:13px 0;background:var(--gold);overflow:hidden; }
+  .marquee-inner { display:flex;animation:marquee 16s linear infinite;width:max-content; }
+  .marquee-item { font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#000;letter-spacing:.1em;padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:12px; }
+  .marquee-item::after { content:'★';color:rgba(0,0,0,.3); }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* STRIP */
+  .strip-section { padding:18px 0;overflow:hidden;border-top:1px solid rgba(212,175,55,.1);border-bottom:1px solid rgba(212,175,55,.1);background:rgba(0,0,0,.3); }
+  .strip-track { display:flex;gap:16px;animation:scrollLeft 30s linear infinite;width:max-content; }
+  .strip-track2 { animation:scrollRight 36s linear infinite;margin-top:14px; }
+  @keyframes scrollLeft { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @keyframes scrollRight { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+  .strip-item { flex-shrink:0;width:260px;height:170px;border-radius:6px;overflow:hidden;border:1px solid rgba(212,175,55,.15); }
+  .strip-item img { width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.04);display:block; }
+
+  /* SECTIONS */
+  .section-label { display:inline-flex;align-items:center;gap:10px;font-size:.68rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px; }
+  .section-label::before,.section-label::after { content:'';height:1px;width:28px;background:var(--gold);opacity:.5; }
+  .section-title { font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5rem);line-height:1;letter-spacing:.04em;margin-bottom:16px; }
+
+  /* SKILLS */
+  .learn-section { padding:90px 20px;background:linear-gradient(180deg,var(--black),var(--darker)); }
+  .learn-wrap { max-width:1100px;margin:0 auto; }
+  .learn-header { text-align:center;margin-bottom:56px; }
+  .skills-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2px; }
+  .skill-card { background:var(--gray);padding:32px;position:relative;overflow:hidden;opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s,background .3s; }
+  .skill-card.visible { opacity:1;transform:translateY(0); }
+  .skill-card:hover { background:#202020; }
+  .skill-card::before { content:'';position:absolute;top:0;left:0;width:3px;height:0;background:linear-gradient(180deg,var(--gold),var(--accent));transition:height .4s; }
+  .skill-card:hover::before { height:100%; }
+  .skill-icon { font-size:2rem;margin-bottom:14px;display:block; }
+  .skill-card h3 { font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.05em;color:var(--gold-light);margin-bottom:8px; }
+  .skill-card p { font-size:.86rem;color:var(--text-muted);line-height:1.7;font-weight:300; }
+
+  /* GALLERY */
+  .gallery-section { padding:80px 20px;background:var(--darker); }
+  .gallery-wrap { max-width:1100px;margin:0 auto;text-align:center; }
+  .gallery-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:48px; }
+  @media(max-width:640px) { .gallery-grid { grid-template-columns:1fr; } }
+  .gallery-item { position:relative;overflow:hidden;aspect-ratio:3/4; }
+  .gallery-item img { width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s,filter .4s;display:block; }
+  .gallery-item:hover img { transform:scale(1.06);filter:saturate(1.3) contrast(1.05); }
+  .gallery-item::after { content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55) 0%,transparent 55%); }
+  .gallery-tag { position:absolute;bottom:14px;left:14px;background:var(--gold);color:#000;font-size:.62rem;font-weight:900;padding:5px 11px;letter-spacing:.12em;text-transform:uppercase;z-index:2;border-radius:2px; }
+
+  /* MONEY */
+  .money-section { padding:90px 20px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0D0B00,#050505,#0D0500); }
+  .money-section::before { content:'💰';position:absolute;font-size:38vw;opacity:.025;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none; }
+  .money-wrap { max-width:860px;margin:0 auto;text-align:center;position:relative;z-index:2; }
+  .money-title { font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,7rem);line-height:1;letter-spacing:.04em;margin-bottom:12px; }
+  .money-title span { background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 2s linear infinite; }
+  .money-list { display:flex;flex-direction:column;gap:16px;margin:44px auto;max-width:580px;text-align:left; }
+  .money-item { display:flex;align-items:center;gap:18px;padding:18px 24px;background:rgba(255,77,0,.06);border:1px solid rgba(255,77,0,.14);border-radius:4px;opacity:0;transform:translateX(-28px);transition:opacity .5s,transform .5s; }
+  .money-item.visible { opacity:1;transform:translateX(0); }
+  .money-item .emoji { font-size:1.5rem;flex-shrink:0; }
+  .money-item span { font-size:.96rem;font-weight:600; }
+
+  /* WHO */
+  .who-section { padding:90px 20px;background:var(--darker); }
+  .who-wrap { max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center; }
+  @media(max-width:768px) { .who-wrap { grid-template-columns:1fr;gap:44px; } }
+  .who-visual { position:relative;height:480px; }
+  .who-img-main { width:82%;height:390px;object-fit:cover;object-position:top;border-radius:4px;position:absolute;bottom:0;right:0;border:1px solid rgba(212,175,55,.2); }
+  .who-img-accent { width:50%;height:230px;object-fit:cover;object-position:top;border-radius:4px;position:absolute;top:0;left:0;border:2px solid var(--gold);z-index:2; }
+  .who-badge { position:absolute;bottom:22px;left:0;background:var(--gold);color:#000;font-weight:900;font-size:.78rem;padding:11px 18px;letter-spacing:.1em;text-transform:uppercase;z-index:3;border-radius:2px; }
+  .who-list { list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:32px; }
+  .who-list li { display:flex;align-items:center;gap:14px;font-size:.96rem;font-weight:600;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);opacity:0;transform:translateX(18px);transition:opacity .5s,transform .5s; }
+  .who-list li.visible { opacity:1;transform:translateX(0); }
+  .who-list li .check { width:26px;height:26px;background:rgba(212,175,55,.1);border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;color:var(--gold); }
+
+  /* RESULTS */
+  .results-section { padding:90px 20px;background:var(--black); }
+  .results-wrap { max-width:1100px;margin:0 auto;text-align:center; }
+  .stats-row { display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:50px 0; }
+  @media(max-width:560px) { .stats-row { grid-template-columns:1fr; } }
+  .stat-box { padding:44px 20px;background:var(--gray);position:relative;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s; }
+  .stat-box.visible { opacity:1;transform:translateY(0); }
+  .stat-box::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));transform:scaleX(0);transition:transform .4s; }
+  .stat-box:hover::after { transform:scaleX(1); }
+  .stat-number { font-family:'Bebas Neue',sans-serif;font-size:4.5rem;line-height:1;background:linear-gradient(90deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+  .stat-label { font-size:.75rem;font-weight:700;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:8px; }
+
+  /* TESTIMONIALS */
+  .testi-section { padding:90px 20px;background:var(--darker);overflow:hidden; }
+  .testi-wrap { max-width:1100px;margin:0 auto;text-align:center; }
+  .testi-track-outer { margin-top:52px;position:relative;overflow:hidden; }
+  .testi-track-outer::before,.testi-track-outer::after { content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2; }
+  .testi-track-outer::before { left:0;background:linear-gradient(90deg,var(--darker),transparent); }
+  .testi-track-outer::after { right:0;background:linear-gradient(90deg,transparent,var(--darker)); }
+  .testi-track { display:flex;gap:22px;animation:scrollLeft 22s linear infinite;width:max-content; }
+  .testi-card { width:320px;flex-shrink:0;background:var(--gray);border:1px solid rgba(212,175,55,.1);border-radius:4px;padding:28px 24px;text-align:left; }
+  .testi-stars { color:var(--gold);margin-bottom:12px;letter-spacing:2px; }
+  .testi-text { font-size:.88rem;color:var(--text);line-height:1.7;font-style:italic;font-family:'Playfair Display',serif;margin-bottom:18px; }
+  .testi-author { display:flex;align-items:center;gap:10px; }
+  .testi-avatar { width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem;color:#000;flex-shrink:0; }
+  .testi-name { font-weight:700;font-size:.85rem; }
+  .testi-role { font-size:.72rem;color:var(--text-muted); }
+
+  /* BONUS */
+  .bonus-section { padding:90px 20px;background:linear-gradient(135deg,#0a0800,#050505,#000a0d);position:relative;overflow:hidden; }
+  .bonus-section::before { content:'BONUS';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:28vw;color:rgba(212,175,55,.025);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap; }
+  .bonus-wrap { max-width:880px;margin:0 auto;text-align:center;position:relative;z-index:2; }
+  .bonus-cards { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:46px; }
+  .bonus-card { padding:32px 24px;border:1px solid rgba(212,175,55,.18);border-radius:4px;background:rgba(212,175,55,.03);position:relative;overflow:hidden;opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s,border-color .3s; }
+  .bonus-card.visible { opacity:1;transform:translateY(0); }
+  .bonus-card:hover { border-color:var(--gold);transform:translateY(-5px); }
+  .bonus-card-icon { font-size:2.2rem;margin-bottom:14px;display:block; }
+  .bonus-card h3 { font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold-light);margin-bottom:8px;letter-spacing:.05em; }
+  .bonus-card p { font-size:.82rem;color:var(--text-muted);line-height:1.6; }
+  .bonus-tag { position:absolute;top:10px;right:0;background:var(--gold);color:#000;font-size:.6rem;font-weight:900;padding:4px 10px;letter-spacing:.1em;text-transform:uppercase; }
+
+  /* CTA */
+  .cta-section { padding:110px 20px;position:relative;overflow:hidden;text-align:center; }
+  .cta-section::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(212,175,55,.1) 0%,transparent 70%),linear-gradient(180deg,var(--darker),var(--black)); }
+  .cta-wrap { max-width:680px;margin:0 auto;position:relative;z-index:2; }
+  .cta-price-box { display:inline-flex;flex-direction:column;align-items:center;background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.28);border-radius:8px;padding:38px 56px;margin:38px 0; }
+  .price-old { font-size:1.05rem;color:var(--text-muted);text-decoration:line-through;margin-bottom:5px; }
+  .price-now { font-family:'Bebas Neue',sans-serif;font-size:4.5rem;line-height:1;background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+  .price-label { font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-top:4px; }
+  .price-conversions { margin-top:14px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap; }
+  .price-conv-badge { background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.18);border-radius:100px;padding:6px 14px;font-size:.76rem;color:var(--text-muted); }
+  .price-conv-badge strong { color:var(--gold-light); }
+  .cta-features { display:flex;flex-direction:column;gap:11px;margin:28px 0 38px;text-align:left; }
+  .cta-feature { display:flex;align-items:center;gap:11px;font-size:.9rem; }
+  .cta-feature .dot { width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0; }
+  .countdown-wrap { margin-top:26px; }
+  .countdown-label { font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px; }
+  .countdown { display:flex;gap:14px;justify-content:center;align-items:center; }
+  .cd-unit { display:flex;flex-direction:column;align-items:center;gap:4px; }
+  .cd-num { font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:1;background:var(--gray);padding:8px 14px;border:1px solid rgba(212,175,55,.2);border-radius:4px;min-width:66px;text-align:center;color:var(--gold-light); }
+  .cd-label { font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted); }
+  .cd-sep { font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold-dark);margin-bottom:12px;opacity:.5; }
+
+  footer { padding:36px 20px;border-top:1px solid rgba(212,175,55,.08);text-align:center; }
+  .footer-logo { font-family:'Bebas Neue',sans-serif;font-size:1.7rem;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.1em;margin-bottom:10px; }
+  .footer-copy { font-size:.73rem;color:var(--text-muted); }
+
+  .particle { position:fixed;background:var(--gold);border-radius:50%;pointer-events:none;animation:floatP linear infinite;opacity:0;z-index:1; }
+  @keyframes floatP { 0%{transform:translateY(100vh);opacity:0} 10%{opacity:.5} 90%{opacity:.2} 100%{transform:translateY(-80px);opacity:0} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:480px) {
+    .btn-main { padding:16px 28px;font-size:.9rem; }
+    .cta-price-box { padding:28px 20px; }
+    .strip-item { width:200px;height:130px; }
+  }
+</style>
+</head>
+<body data-page="tunnel">
+<!-- ============================================================
+     LIL'PRO — NAVBAR HYPER MODERNE
+     Copiez ce bloc juste après <body> dans chaque page
+     ============================================================ -->
+
+<style>
+/* ── NAVBAR ── */
+:root {
+  --nav-h: 72px;
+  --gold: #D4AF37;
+  --gold-light: #F5D769;
+  --gold-dark: #A0820A;
+  --black: #050505;
+  --text: #E8E8E8;
+  --muted: #888;
+  --accent: #FF4D00;
+}
+
+#lilpro-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  transition: background .4s, box-shadow .4s, backdrop-filter .4s, height .3s;
+  --scrolled: 0;
+}
+
+/* Fond transparent → flouté au scroll */
+#lilpro-nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(5,5,5, calc(0.0 + var(--scrolled) * 0.88));
+  backdrop-filter: blur(calc(var(--scrolled) * 18px));
+  -webkit-backdrop-filter: blur(calc(var(--scrolled) * 18px));
+  border-bottom: 1px solid rgba(212,175,55, calc(var(--scrolled) * 0.15));
+  transition: all .4s;
+  pointer-events: none;
+}
+
+#lilpro-nav.scrolled {
+  --scrolled: 1;
+  box-shadow: 0 4px 60px rgba(0,0,0,.6);
+}
+
+/* LOGO */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.nav-logo img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(212,175,55,.25));
+  transition: filter .3s, transform .3s;
+}
+.nav-logo:hover img { filter: drop-shadow(0 0 18px rgba(212,175,55,.55)); transform: scale(1.05); }
+
+/* LINKS CENTER */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 4px;
+  transition: color .25s, background .25s;
+  cursor: none;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--gold-light);
+  background: rgba(212,175,55,.07);
+}
+/* underline animé */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 50%;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width .3s, left .3s;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: calc(100% - 28px);
+  left: 14px;
+}
+.nav-link .n-icon { font-size: .9rem; }
+
+/* DROPDOWN */
+.nav-dropdown {
+  position: relative;
+}
+.nav-dropdown > .nav-link .chevron {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .25s;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+.nav-dropdown:hover > .nav-link .chevron {
+  transform: rotate(-135deg) translateY(-2px);
+}
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 220px;
+  background: rgba(13,13,13,.98);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(212,175,55,.15);
+  border-radius: 8px;
+  padding: 10px 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8), 0 0 0 1px rgba(212,175,55,.05);
+}
+.nav-dropdown:hover .dropdown-panel {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+/* small arrow top */
+.dropdown-panel::before {
+  content: '';
+  position: absolute;
+  top: -5px; left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px; height: 10px;
+  background: rgba(13,13,13,.98);
+  border-top: 1px solid rgba(212,175,55,.15);
+  border-left: 1px solid rgba(212,175,55,.15);
+}
+.dp-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  transition: color .2s, background .2s;
+  cursor: none;
+}
+.dp-item:hover {
+  color: var(--text);
+  background: rgba(212,175,55,.08);
+}
+.dp-item .dp-icon {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.04);
+  border-radius: 6px;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.dp-item:hover .dp-icon { background: rgba(212,175,55,.12); }
+.dp-sep {
+  height: 1px;
+  background: rgba(212,175,55,.1);
+  margin: 6px 8px;
+}
+
+/* CTA BUTTON right */
+.nav-cta {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 4px;
+  transition: color .25s, border-color .25s, background .25s;
+  cursor: none;
+}
+.nav-btn-ghost:hover {
+  color: var(--gold-light);
+  border-color: rgba(212,175,55,.5);
+  background: rgba(212,175,55,.06);
+}
+.nav-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(212,175,55,.25);
+  transition: transform .25s, box-shadow .25s;
+  cursor: none;
+}
+.nav-btn-gold::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+  transform: translateX(-100%);
+  animation: navShine 2.8s ease infinite;
+}
+@keyframes navShine { 0%{transform:translateX(-100%)} 40%,100%{transform:translateX(200%)} }
+.nav-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(212,175,55,.45);
+}
+
+/* ── BURGER MOBILE ── */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 38px; height: 38px;
+  background: none;
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 5px;
+  cursor: none;
+  margin-left: auto;
+  position: relative;
+  z-index: 2;
+  transition: border-color .3s;
+}
+.nav-burger:hover { border-color: rgba(212,175,55,.5); }
+.burger-line {
+  width: 18px; height: 1.5px;
+  background: var(--gold-light);
+  transition: transform .3s, opacity .3s, width .3s;
+  border-radius: 2px;
+}
+.nav-burger.open .burger-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-burger.open .burger-line:nth-child(2) { opacity: 0; width: 0; }
+.nav-burger.open .burger-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── MOBILE MENU ── */
+.nav-mobile {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  background: rgba(5,5,5,.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(212,175,55,.12);
+  padding: 24px 24px 32px;
+  transform: translateY(-16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  z-index: 8999;
+}
+.nav-mobile.open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.nm-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(212,175,55,.07);
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: color .2s;
+  cursor: none;
+}
+.nm-link:hover, .nm-link.active { color: var(--gold-light); }
+.nm-link .nm-icon { font-size: 1.1rem; min-width: 24px; text-align: center; }
+.nm-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+.nm-btn-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: none;
+}
+.nm-btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid rgba(212,175,55,.3);
+  color: var(--gold-light);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: none;
+}
+
+/* Spacer pour le contenu sous la navbar */
+.nav-spacer { height: var(--nav-h); display: block; }
+
+/* ── PROGRESS BAR scroll ── */
+#nav-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  z-index: 9001;
+  transition: width .1s linear;
+  box-shadow: 0 0 10px rgba(212,175,55,.6);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  #lilpro-nav { padding: 0 20px; }
+}
+</style>
+
+<!-- Progress Bar -->
+<div id="nav-progress"></div>
+
+<!-- NAVBAR -->
+<nav id="lilpro-nav" role="navigation" aria-label="Navigation principale">
+
+  <!-- LOGO -->
+  <a href="index.html" class="nav-logo" aria-label="Lil'PrO Accueil">
+    <img src="https://i.ibb.co/204XQbzz/LOGO-PNG.png" alt="Lil'PrO Logo">
+  </a>
+
+  <!-- LIENS DESKTOP -->
+  <div class="nav-links">
+
+    <a href="index.html" class="nav-link" data-page="index">
+      <span class="n-icon">🏠</span> Accueil
+    </a>
+
+    <!-- DROPDOWN : Produits -->
+    <div class="nav-dropdown">
+      <a href="lilpro-boutique.html" class="nav-link" data-page="boutique">
+        <span class="n-icon">🛍️</span> Boutique
+        <span class="chevron"></span>
+      </a>
+      <div class="dropdown-panel">
+        <a href="lilpro-boutique.html" class="dp-item">
+          <span class="dp-icon">🛍️</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Boutique Complète</div>
+            <div style="font-size:.65rem;color:var(--muted)">Tous nos produits digitaux</div>
+          </div>
+        </a>
+        <div class="dp-sep"></div>
+        <a href="https://lilprodigital.mychariow.shop/httpsurl-shortenerme3wt9" target="_blank" class="dp-item">
+          <span class="dp-icon">⚡</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Skin Auto-FX</div>
+            <div style="font-size:.65rem;color:var(--muted)">Actions peau automatiques</div>
+          </div>
+        </a>
+        <a href="https://lilprodigital.mychariow.shop/prd_tf39wz" target="_blank" class="dp-item">
+          <span class="dp-icon">🎨</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Retouche Rapide 2025</div>
+            <div style="font-size:.65rem;color:var(--muted)">Pack pro tout-en-un</div>
+          </div>
+        </a>
+        <a href="https://lilprodigital.mychariow.shop/prd_wmfah7" target="_blank" class="dp-item">
+          <span class="dp-icon">🌈</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">130 Gradient Presets</div>
+            <div style="font-size:.65rem;color:var(--muted)">Pour Lightroom & Lr Mobile</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- DROPDOWN : Services -->
+    <div class="nav-dropdown">
+      <a href="#services" class="nav-link">
+        <span class="n-icon">✨</span> Services
+        <span class="chevron"></span>
+      </a>
+      <div class="dropdown-panel">
+        <a href="lilpro-tunnel-vente.html" class="dp-item">
+          <span class="dp-icon">🎓</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Formation Retouche</div>
+            <div style="font-size:.65rem;color:var(--muted)">Maîtrisez Photoshop & Lr</div>
+          </div>
+        </a>
+        <a href="lilpro-coaching.html" class="dp-item">
+          <span class="dp-icon">🔥</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Coaching Personnalisé</div>
+            <div style="font-size:.65rem;color:var(--muted)">Sessions 1-to-1 avec un pro</div>
+          </div>
+        </a>
+        <a href="lilpro-retouche-pro.html" class="dp-item">
+          <span class="dp-icon">💎</span>
+          <div>
+            <div style="color:var(--text);font-size:.74rem;font-weight:700;margin-bottom:2px;">Retouche Pro</div>
+            <div style="font-size:.65rem;color:var(--muted)">On retouche vos photos</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <a href="lilpro-telechargements.html" class="nav-link" data-page="telechargements">
+      <span class="n-icon">📸</span> RAW Gratuits
+    </a>
+
+    <a href="#avis" class="nav-link">
+      <span class="n-icon">⭐</span> Avis
+    </a>
+
+  </div><!-- /nav-links -->
+
+  <!-- CTA DESKTOP -->
+  <div class="nav-cta">
+    <a href="https://wa.me/221766652826" target="_blank" class="nav-btn-ghost">
+      💬 WhatsApp
+    </a>
+    <a href="lilpro-boutique.html" class="nav-btn-gold">
+      🛍️ Boutique
+    </a>
+  </div>
+
+  <!-- BURGER MOBILE -->
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+
+</nav><!-- /nav -->
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile" id="navMobile" role="dialog" aria-label="Menu mobile">
+  <a href="index.html" class="nm-link" data-page="index"><span class="nm-icon">🏠</span> Accueil</a>
+  <a href="lilpro-boutique.html" class="nm-link" data-page="boutique"><span class="nm-icon">🛍️</span> Boutique</a>
+  <a href="lilpro-tunnel-vente.html" class="nm-link" data-page="tunnel"><span class="nm-icon">🎓</span> Formation</a>
+  <a href="lilpro-coaching.html" class="nm-link" data-page="coaching"><span class="nm-icon">🔥</span> Coaching</a>
+  <a href="lilpro-retouche-pro.html" class="nm-link" data-page="retouche"><span class="nm-icon">💎</span> Retouche Pro</a>
+  <a href="lilpro-telechargements.html" class="nm-link" data-page="telechargements"><span class="nm-icon">📸</span> RAW Gratuits</a>
+  <a href="#avis" class="nm-link" id="nmAvis"><span class="nm-icon">⭐</span> Avis clients</a>
+  <div class="nm-btns">
+    <a href="lilpro-boutique.html" class="nm-btn-gold">🛍️ Accéder à la boutique</a>
+    <a href="https://wa.me/221766652826" target="_blank" class="nm-btn-outline">💬 Nous contacter sur WhatsApp</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const nav = document.getElementById('lilpro-nav');
+  const burger = document.getElementById('navBurger');
+  const mobile = document.getElementById('navMobile');
+  const progress = document.getElementById('nav-progress');
+
+  // SCROLL: nav style + progress bar
+  function onScroll(){
+    const scrolled = window.scrollY > 30;
+    nav.classList.toggle('scrolled', scrolled);
+
+    // progress
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    if(total > 0) progress.style.width = (window.scrollY / total * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // BURGER
+  burger.addEventListener('click', function(){
+    const open = mobile.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  // Close mobile on link click
+  mobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobile.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ACTIVE PAGE highlight
+  const page = document.body.dataset.page || '';
+  document.querySelectorAll('[data-page]').forEach(function(el){
+    if(el.dataset.page === page) el.classList.add('active');
+  });
+
+  // Close mobile on outside click
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target) && !mobile.contains(e.target)){
+      mobile.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    }
+  });
+})();
+</script>
+
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<div id="particles"></div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <img src="https://i.ibb.co/rGPqVn7g/Lil-Pro.png" alt="Lil'PrO Logo" style="position:relative;z-index:2;height:75px;width:auto;margin-bottom:16px;object-fit:contain;animation:fadeDown .8s ease forwards;filter:drop-shadow(0 0 20px rgba(212,175,55,.4));">
+  <div class="hero-badge"><span>🎓 LilPro Digital Academy</span></div>
+  <h1>
+    <span class="line1">FORMATION COMPLÈTE</span>
+    <span class="line2">RETOUCHE PHOTO</span>
+  </h1>
+  <p class="hero-sub">De <strong>zéro</strong> à <strong>expert rémunéré</strong> en retouche photo.<br>Apprends. Crée. <strong>Vends.</strong></p>
+  <div class="hero-cta-wrap">
+    <a href="#cta" class="btn-main" id="heroBtn">🚀 Rejoindre la formation</a>
+    <div class="hero-urgency">⚡ Offre limitée — Places disponibles maintenant</div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Découvrir</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <div class="marquee-item">Photoshop</div><div class="marquee-item">Camera Raw</div><div class="marquee-item">Color Grading</div><div class="marquee-item">Dodge & Burn</div><div class="marquee-item">Presets</div><div class="marquee-item">Freelance</div><div class="marquee-item">Portfolio</div><div class="marquee-item">Business</div><div class="marquee-item">Revenus en ligne</div><div class="marquee-item">LUTs & Textures</div>
+    <div class="marquee-item">Photoshop</div><div class="marquee-item">Camera Raw</div><div class="marquee-item">Color Grading</div><div class="marquee-item">Dodge & Burn</div><div class="marquee-item">Presets</div><div class="marquee-item">Freelance</div><div class="marquee-item">Portfolio</div><div class="marquee-item">Business</div><div class="marquee-item">Revenus en ligne</div><div class="marquee-item">LUTs & Textures</div>
+  </div>
+</div>
+
+<!-- STRIP PHOTOS -->
+<div class="strip-section">
+  <div class="strip-track">
+    <div class="strip-item"><img src="https://i.ibb.co/s9KwvcrK/IMG-3.jpg" alt="avant après" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/35QcMZZr/IMG-2.jpg" alt="color grading" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/bg09hkHd/IMG-4.jpg" alt="retouche pro" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/XZvqRVgr/IMG-5.jpg" alt="black skin" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/d0x9rpNN/RETOUCHE-DE-PEAUX-POUR-DEBUTANT.jpg" alt="retouche peau" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/Y7HsP4WS/Color-grading-2.jpg" alt="color grading 2" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/39jzk4Wx/Background-Manup-1-1.jpg" alt="background manup" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/kg4njXMT/Color-grading-3.jpg" alt="color grading 3" loading="lazy"></div>
+    <!-- duplicates -->
+    <div class="strip-item"><img src="https://i.ibb.co/s9KwvcrK/IMG-3.jpg" alt="avant après" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/35QcMZZr/IMG-2.jpg" alt="color grading" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/bg09hkHd/IMG-4.jpg" alt="retouche pro" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/XZvqRVgr/IMG-5.jpg" alt="black skin" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/d0x9rpNN/RETOUCHE-DE-PEAUX-POUR-DEBUTANT.jpg" alt="retouche peau" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/Y7HsP4WS/Color-grading-2.jpg" alt="color grading 2" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/39jzk4Wx/Background-Manup-1-1.jpg" alt="background manup" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/kg4njXMT/Color-grading-3.jpg" alt="color grading 3" loading="lazy"></div>
+  </div>
+  <div class="strip-track strip-track2">
+    <div class="strip-item"><img src="https://i.ibb.co/ymRq3nyR/IMG-1.jpg" alt="portrait" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/23HYhc8c/Excercice-Pro-4.jpg" alt="exercice pro 4" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/5Wrq2yR3/Black-SKin-TON.jpg" alt="black skin ton" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/mC3Scmjy/Background-Manup-2.jpg" alt="manup 2" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/35ccSfsG/Background-Manup-3.jpg" alt="manup 3" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/p6SNPtCT/PHL-1433-1.jpg" alt="portrait studio" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/V1Y5FdY/DSC-2018.jpg" alt="portrait pro" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/whhszhVG/IMG-2099.jpg" alt="portrait 2099" loading="lazy"></div>
+    <!-- duplicates -->
+    <div class="strip-item"><img src="https://i.ibb.co/ymRq3nyR/IMG-1.jpg" alt="portrait" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/23HYhc8c/Excercice-Pro-4.jpg" alt="exercice pro 4" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/5Wrq2yR3/Black-SKin-TON.jpg" alt="black skin ton" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/mC3Scmjy/Background-Manup-2.jpg" alt="manup 2" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/35ccSfsG/Background-Manup-3.jpg" alt="manup 3" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/p6SNPtCT/PHL-1433-1.jpg" alt="portrait studio" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/V1Y5FdY/DSC-2018.jpg" alt="portrait pro" loading="lazy"></div>
+    <div class="strip-item"><img src="https://i.ibb.co/whhszhVG/IMG-2099.jpg" alt="portrait 2099" loading="lazy"></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="learn-section">
+  <div class="learn-wrap">
+    <div class="learn-header">
+      <div class="section-label">Le programme</div>
+      <h2 class="section-title">CE QUE TU VAS<br><span style="color:var(--gold)">MAÎTRISER</span></h2>
+      <p style="color:var(--text-muted);max-width:480px;margin:0 auto;line-height:1.7;font-size:.93rem;">Des compétences concrètes, applicables dès le premier cours.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">🖥️</span><h3>Photoshop & Camera Raw</h3><p>Maîtrise totale des outils de A à Z. Interface, raccourcis, workflows optimisés.</p></div>
+      <div class="skill-card"><span class="skill-icon">✨</span><h3>Retouche Peau Pro</h3><p>Fréquence de séparation, lissage naturel, niveau studio & beauté haut de gamme.</p></div>
+      <div class="skill-card"><span class="skill-icon">🎨</span><h3>Color Grading</h3><p>Correction colorimétrique avancée, ton cinématique, LUTs personnalisées.</p></div>
+      <div class="skill-card"><span class="skill-icon">⚡</span><h3>Automatisation</h3><p>Actions, batchs, scripts. Multiplie ta productivité par 5 et livre plus vite.</p></div>
+      <div class="skill-card"><span class="skill-icon">🏛️</span><h3>Photo Studio Expert</h3><p>Retouches haute gamme sur fond blanc, découpe parfaite, éclairage simulé.</p></div>
+      <div class="skill-card"><span class="skill-icon">🔥</span><h3>Dodge & Burn + LUTs</h3><p>Modelage de la lumière, textures, effets cinématiques. Une signature unique.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="gallery-wrap">
+    <div class="section-label">Résultats réels</div>
+    <h2 class="section-title">NOS <span style="color:var(--gold)">RÉALISATIONS</span></h2>
+    <p style="color:var(--text-muted);font-size:.93rem;max-width:460px;margin:0 auto;">Ce que les élèves de LilPro créent avec leurs propres mains.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://i.ibb.co/6JtHYx0V/Excercice-Pro-2.jpg" alt="Exercice Pro 2" loading="lazy"><div class="gallery-tag">Exercice Pro</div></div>
+      <div class="gallery-item"><img src="https://i.ibb.co/M3n4fXY/Excercice-Pro-3.jpg" alt="Exercice Pro 3" loading="lazy"><div class="gallery-tag">Color Grading</div></div>
+      <div class="gallery-item"><img src="https://i.ibb.co/ymRq3nyR/IMG-1.jpg" alt="Retouche Peau" loading="lazy"><div class="gallery-tag">Retouche Peau</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MONEY -->
+<section class="money-section">
+  <div class="money-wrap">
+    <div class="section-label">La partie que tout le monde attend</div>
+    <h2 class="money-title">GAGNE DE <span>L'ARGENT</span><br>AVEC TA PASSION</h2>
+    <p style="color:var(--text-muted);font-size:.96rem;line-height:1.7;max-width:560px;margin:0 auto;">La compétence seule ne suffit pas. Cette formation t'apprend aussi le business.</p>
+    <div class="money-list">
+      <div class="money-item"><span class="emoji">🔥</span><span>Trouver tes premiers clients dès le premier mois</span></div>
+      <div class="money-item"><span class="emoji">💼</span><span>Créer un portfolio professionnel qui convertit</span></div>
+      <div class="money-item"><span class="emoji">💰</span><span>Fixer tes prix intelligemment pour maximiser tes revenus</span></div>
+      <div class="money-item"><span class="emoji">🏠</span><span>Générer des revenus stables depuis chez toi</span></div>
+      <div class="money-item"><span class="emoji">📈</span><span>Passer de freelance solo à business rentable et scalable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who-section">
+  <div class="who-wrap">
+    <div class="who-visual">
+      <img class="who-img-main" src="https://i.ibb.co/7N4PWkkp/Excercice-Pro-1.jpg" alt="Résultat LilPro" loading="lazy">
+      <img class="who-img-accent" src="https://i.ibb.co/whhszhVG/IMG-2099.jpg" alt="Portrait LilPro" loading="lazy">
+      <div class="who-badge">✓ Accès à vie</div>
+    </div>
+    <div>
+      <div class="section-label">La cible</div>
+      <h2 class="section-title" style="font-size:clamp(2rem,5vw,3.5rem)">CETTE FORMATION<br>EST POUR <span style="color:var(--gold)">TOI</span></h2>
+      <p style="color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-top:10px;">Peu importe ton niveau de départ.</p>
+      <ul class="who-list">
+        <li><span class="check">✓</span>Débutants — aucune expérience requise</li>
+        <li><span class="check">✓</span>Photographes voulant monétiser</li>
+        <li><span class="check">✓</span>Créateurs de contenu</li>
+        <li><span class="check">✓</span>Freelancers cherchant nouvelles compétences</li>
+        <li><span class="check">✓</span>Toute personne voulant gagner en ligne</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results-section">
+  <div class="results-wrap">
+    <div class="section-label">Après la formation</div>
+    <h2 class="section-title">TES <span style="color:var(--gold)">RÉSULTATS</span></h2>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-number">100%</div><div class="stat-label">Pratique guidée</div></div>
+      <div class="stat-box"><div class="stat-number">∞</div><div class="stat-label">Accès à vie</div></div>
+      <div class="stat-box"><div class="stat-number">0€</div><div class="stat-label">Expérience requise</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:left;">
+      <div style="padding:22px;border-left:2px solid var(--gold)"><div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold-light);margin-bottom:6px">STYLE UNIQUE</div><p style="font-size:.83rem;color:var(--text-muted);line-height:1.6">Une signature visuelle reconnaissable qui te démarque.</p></div>
+      <div style="padding:22px;border-left:2px solid var(--gold)"><div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold-light);margin-bottom:6px">COMPÉTENCE MONÉTISABLE</div><p style="font-size:.83rem;color:var(--text-muted);line-height:1.6">Compétence rare et demandée, vendable partout dans le monde.</p></div>
+      <div style="padding:22px;border-left:2px solid var(--gold)"><div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold-light);margin-bottom:6px">LIBERTÉ FINANCIÈRE</div><p style="font-size:.83rem;color:var(--text-muted);line-height:1.6">Travaille de n'importe où, fixe tes propres horaires et tarifs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="testi-wrap">
+    <div class="section-label">Ils ont sauté le pas</div>
+    <h2 class="section-title">ILS NOUS FONT <span style="color:var(--gold)">CONFIANCE</span></h2>
+  </div>
+  <div class="testi-track-outer">
+    <div class="testi-track">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">« En 3 semaines j'ai eu mes deux premiers clients. Je n'aurais jamais cru ça possible en partant de zéro. »</p><div class="testi-author"><div class="testi-avatar">AK</div><div><div class="testi-name">Aminata K.</div><div class="testi-role">Retoucheuse freelance</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">« La partie color grading a totalement changé la qualité de mes photos. Mes clients voient la différence. »</p><div class="testi-author"><div class="testi-avatar">MD</div><div><div class="testi-name">Mamadou D.</div><div class="testi-role">Photographe</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">« La méthode est claire, les cours sont directs. J'ai appris en 30 jours ce qu'une formation à 2000€ n'enseigne pas. »</p><div class="testi-author"><div class="testi-avatar">FN</div><div><div class="testi-name">Fatou N.</div><div class="testi-role">Créatrice de contenu</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">« Je gagne maintenant 400€/mois en plus grâce à la retouche. Cette formation a changé ma vie. »</p><div class="testi-author"><div class="testi-avatar">IB</div><div><div class="testi-name">Ibrahim B.</div><div class="testi-role">Freelance digital</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">« Les presets offerts et les méthodes d'automatisation valent à eux seuls le prix de la formation. »</p><div class="testi-author"><div class="testi-avatar">SL</div><div><div class="testi-name">Samba L.</div><div class="testi-role">Studio photo</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">« En 3 semaines j'ai eu mes deux premiers clients. Je n'aurais jamais cru ça possible en partant de zéro. »</p><div class="testi-author"><div class="testi-avatar">AK</div><div><div class="testi-name">Aminata K.</div><div class="testi-role">Retoucheuse freelance</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">« Je gagne maintenant 400€/mois en plus grâce à la retouche. Cette formation a changé ma vie. »</p><div class="testi-author"><div class="testi-avatar">IB</div><div><div class="testi-name">Ibrahim B.</div><div class="testi-role">Freelance digital</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus-section">
+  <div class="bonus-wrap">
+    <div class="section-label">Ce qui est inclus</div>
+    <h2 class="section-title">LES <span style="color:var(--gold)">BONUS</span> OFFERTS</h2>
+    <p style="color:var(--text-muted);font-size:.93rem;line-height:1.7;max-width:480px;margin:0 auto;">Des ressources exclusives incluses dans la formation.</p>
+    <div class="bonus-cards">
+      <div class="bonus-card"><span class="bonus-tag">OFFERT</span><span class="bonus-card-icon">🎨</span><h3>Pack Presets</h3><p>Presets professionnels pour des rendus cinématiques en un clic.</p></div>
+      <div class="bonus-card"><span class="bonus-tag">OFFERT</span><span class="bonus-card-icon">⚙️</span><h3>Automatisation</h3><p>Méthodes et scripts pour tripler ta productivité.</p></div>
+      <div class="bonus-card"><span class="bonus-tag">OFFERT</span><span class="bonus-card-icon">📈</span><h3>Conseils Business</h3><p>Stratégies pour trouver des clients et scaler ton activité.</p></div>
+      <div class="bonus-card"><span class="bonus-tag">OFFERT</span><span class="bonus-card-icon">👥</span><h3>Groupe Privé</h3><p>Communauté d'entraide, partage de projets et feedback.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="cta">
+  <div class="cta-wrap">
+    <div class="section-label">L'offre</div>
+    <h2 class="section-title" style="font-size:clamp(2.5rem,7vw,5.5rem)">COMMENCE<br><span style="color:var(--gold)">AUJOURD'HUI</span></h2>
+    <div class="cta-price-box">
+      <div class="price-old">Prix normal : 150 000 CFA</div>
+      <div class="price-now">89 000 CFA</div>
+      <div class="price-label">🔥 Prix de lancement — Offre limitée</div>
+      <div class="price-conversions">
+        <div class="price-conv-badge">≈ <strong>148 $ USD</strong></div>
+        <div class="price-conv-badge">≈ <strong>136 € EUR</strong></div>
+      </div>
+    </div>
+    <div class="cta-features">
+      <div class="cta-feature"><span class="dot"></span>Formation complète Photoshop & Camera Raw</div>
+      <div class="cta-feature"><span class="dot"></span>Retouche peau, Color Grading, Dodge & Burn</div>
+      <div class="cta-feature"><span class="dot"></span>Module business & monétisation inclus</div>
+      <div class="cta-feature"><span class="dot"></span>Pack presets professionnel offert</div>
+      <div class="cta-feature"><span class="dot"></span>Accès groupe d'accompagnement privé</div>
+      <div class="cta-feature"><span class="dot"></span>Accès à vie + mises à jour gratuites</div>
+    </div>
+    <div class="countdown-wrap">
+      <div class="countdown-label">⚡ Offre expire dans :</div>
+      <div class="countdown">
+        <div class="cd-unit"><div class="cd-num" id="cd-h">23</div><div class="cd-label">Heures</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cd-m">59</div><div class="cd-label">Minutes</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cd-s">47</div><div class="cd-label">Secondes</div></div>
+      </div>
+    </div>
+    <div style="margin-top:44px">
+      <a href="#" class="btn-main" style="font-size:1.1rem;padding:22px 52px">🚀 JE REJOINS LA FORMATION</a>
+      <p style="margin-top:16px;font-size:.75rem;color:var(--text-muted)">🔒 Paiement sécurisé — Satisfait ou remboursé 7 jours</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="https://i.ibb.co/204XQbzz/LOGO-PNG.png" alt="Lil'PrO" style="height:70px;width:auto;margin-bottom:12px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(212,175,55,.25));">
+  <p class="footer-copy">© 2025 LilPro Digital Academy. Tous droits réservés.<br>
+  <span style="color:rgba(255,255,255,.15);margin-top:6px;display:block">Formation en retouche photo professionnelle.</span></p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+    <a href="lilpro-accueil.html" style="font-size:.72rem;color:#888;text-decoration:none;">🏠 Accueil</a>
+    <a href="lilpro-boutique.html" style="font-size:.72rem;color:#888;text-decoration:none;">🛍️ Boutique</a>
+    <a href="https://wa.me/221766652826" target="_blank" style="font-size:.72rem;color:#888;text-decoration:none;">💬 WhatsApp</a>
+    <a href="https://t.me/lArtducliche" target="_blank" style="font-size:.72rem;color:#888;text-decoration:none;">📸 Telegram</a>
+    <a href="https://urlr.me/zjDF7s" target="_blank" style="font-size:.72rem;color:#888;text-decoration:none;">👥 Communauté</a>
+    <a href="https://lilprodigital221.com" target="_blank" style="font-size:.72rem;color:#888;text-decoration:none;">🌐 Site officiel</a>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    follower.style.left = e.clientX + 'px'; follower.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform='translate(-50%,-50%) scale(2)'; cursor.style.background='var(--accent)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform='translate(-50%,-50%) scale(1)'; cursor.style.background='var(--gold)'; });
+  });
+
+  // SMOOTH SCROLL
+  document.getElementById('heroBtn').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('cta').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  // PARTICLES
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}vw;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*14}s`;
+    pc.appendChild(p);
+  }
+
+  // SCROLL OBSERVER
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), +e.target.dataset.delay || 0);
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+
+  document.querySelectorAll('.skill-card').forEach((el,i) => { el.dataset.delay=i*80; obs.observe(el); });
+  document.querySelectorAll('.money-item').forEach((el,i) => { el.dataset.delay=i*100; obs.observe(el); });
+  document.querySelectorAll('.who-list li').forEach((el,i) => { el.dataset.delay=i*90; obs.observe(el); });
+  document.querySelectorAll('.stat-box').forEach((el,i)   => { el.dataset.delay=i*110; obs.observe(el); });
+  document.querySelectorAll('.bonus-card').forEach((el,i) => { el.dataset.delay=i*90; obs.observe(el); });
+
+  // COUNTDOWN
+  let end = localStorage.getItem('lilpro_end3');
+  if (!end) { end = Date.now() + 24*60*60*1000; localStorage.setItem('lilpro_end3', end); }
+  function tick() {
+    const d = Math.max(0, end - Date.now());
+    document.getElementById('cd-h').textContent = String(Math.floor(d/3600000)).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(Math.floor((d%60000)/1000)).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // PARALLAX
+  window.addEventListener('scroll', () => {
+    const g = document.querySelector('.hero-grid');
+    if (g) g.style.transform = `translateY(${window.scrollY * 0.25}px)`;
+  }, { passive:true });
+</script>
+</body>
+</html>
